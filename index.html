@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КАМАЛ — Охота. Рыбалка. Снаряжение. Астана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0: #14150F;
+    --bg-1: #1B1D14;
+    --bg-panel: #21241A;
+    --line: #3A3D2E;
+    --khaki: #C7BE9C;
+    --khaki-dim: #8C866B;
+    --khaki-bright: #E7E0C6;
+    --ochre: #C1852F;
+    --ochre-bright: #DDA24C;
+    --forest: #4A5A3B;
+    --forest-bright: #6B8054;
+    --text: #EFEAD9;
+    --text-dim: #A6A08C;
+    --danger: #A5432B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg-0);
+    color: var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.04em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- topo texture ---------- */
+  .topo-bg{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    opacity:0.55;
+  }
+  .topo-bg svg{width:100%; height:100%;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,21,15,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-mark{
+    width:34px; height:34px; border:2px solid var(--ochre-bright);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald'; font-weight:700; font-size:15px; color:var(--ochre-bright);
+    transform:rotate(45deg);
+  }
+  .logo-mark span{transform:rotate(-45deg);}
+  .logo-text{font-family:'Oswald'; font-weight:700; font-size:22px; letter-spacing:0.12em;}
+  .nav-links{display:flex; gap:32px; font-size:14px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500;}
+  .nav-links a{color:var(--text-dim); transition:color .2s;}
+  .nav-links a:hover{color:var(--ochre-bright);}
+  .nav-cta{
+    display:flex; align-items:center; gap:16px;
+  }
+  .phone-link{font-family:'JetBrains Mono'; font-size:14px; color:var(--khaki); display:none;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.06em;
+    border:1px solid transparent; cursor:pointer; transition:all .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--forest-bright); color:#101208; border-color:var(--forest-bright);}
+  .btn-primary:hover{background:var(--khaki-bright);}
+  .btn-outline{border-color:var(--khaki-dim); color:var(--text);}
+  .btn-outline:hover{border-color:var(--ochre-bright); color:var(--ochre-bright);}
+
+  @media(min-width:840px){ .phone-link{display:block;} }
+  @media(max-width:840px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:110px 0 90px;
+    background: radial-gradient(ellipse at 30% 20%, #232619 0%, var(--bg-0) 65%);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.14em;
+    color:var(--ochre-bright); text-transform:uppercase;
+    border:1px solid var(--ochre); padding:6px 12px; margin-bottom:28px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; background:var(--ochre-bright); display:inline-block;}
+  .hero h1{
+    font-size:clamp(42px, 7vw, 84px);
+    line-height:0.98; font-weight:700;
+    max-width:820px;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--ochre-bright);
+  }
+  .hero p{
+    font-size:18px; color:var(--khaki); max-width:480px; margin-bottom:40px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(3, auto); gap:48px;
+    border-top:1px solid var(--line); padding-top:28px; max-width:620px;
+  }
+  .stat-num{font-family:'Oswald'; font-size:32px; font-weight:600; color:var(--khaki-bright);}
+  .stat-label{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-top:4px;}
+
+  /* ---------- category strip ---------- */
+  .cats{padding:0; border-bottom:1px solid var(--line);}
+  .cat-grid{display:grid; grid-template-columns:repeat(4, 1fr);}
+  .cat-item{
+    padding:40px 28px; border-right:1px solid var(--line);
+    transition:background .2s; cursor:pointer;
+  }
+  .cat-item:last-child{border-right:none;}
+  .cat-item:hover{background:var(--bg-panel);}
+  .cat-icon{width:36px; height:36px; margin-bottom:18px; color:var(--ochre-bright);}
+  .cat-item h3{font-family:'Oswald'; font-size:17px; letter-spacing:0.04em; margin-bottom:8px; text-transform:uppercase;}
+  .cat-item p{font-size:13px; color:var(--text-dim); line-height:1.5;}
+  @media(max-width:760px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- section heading ---------- */
+  .sec-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:44px; flex-wrap:wrap; gap:16px;
+  }
+  .sec-tag{
+    font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.14em;
+    color:var(--ochre-bright); text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .sec-head h2{font-size:clamp(28px,4vw,40px); font-weight:600;}
+  .sec-head .sub{color:var(--text-dim); font-size:14px; max-width:340px;}
+
+  /* ---------- products ---------- */
+  .products{padding:100px 0; background:var(--bg-1); border-bottom:1px solid var(--line);}
+  .prod-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .prod-card{background:var(--bg-0); padding:28px; position:relative;}
+  .tag-corner{
+    position:absolute; width:14px; height:14px;
+    border-color:var(--ochre); opacity:0.7;
+  }
+  .tag-corner.tl{top:10px; left:10px; border-top:2px solid; border-left:2px solid;}
+  .tag-corner.br{bottom:10px; right:10px; border-bottom:2px solid; border-right:2px solid;}
+  .prod-thumb{
+    width:100%; aspect-ratio:4/3; background:linear-gradient(135deg, var(--bg-panel), #171910);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    border:1px dashed var(--line);
+  }
+  .prod-thumb svg{width:52%; height:52%; color:var(--khaki-dim);}
+  .prod-cat{font-family:'JetBrains Mono'; font-size:11px; color:var(--ochre-bright); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;}
+  .prod-card h4{font-family:'Oswald'; font-size:19px; margin-bottom:8px; text-transform:uppercase;}
+  .prod-spec{font-size:13px; color:var(--text-dim); margin-bottom:18px; line-height:1.5;}
+  .prod-foot{display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:16px;}
+  .prod-price{font-family:'JetBrains Mono'; font-size:16px; color:var(--khaki-bright); font-weight:500;}
+  .prod-ask{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--forest-bright); border-bottom:1px solid var(--forest-bright); padding-bottom:2px;}
+  @media(max-width:900px){ .prod-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px){ .prod-grid{grid-template-columns:1fr;} }
+
+  .catalog-note{
+    margin-top:36px; padding:18px 22px; border:1px dashed var(--line);
+    font-size:13px; color:var(--text-dim); display:flex; gap:12px; align-items:flex-start;
+  }
+
+  /* ---------- trust / specs bar ---------- */
+  .trust{padding:90px 0; border-bottom:1px solid var(--line);}
+  .trust-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:start;}
+  .trust-list{display:flex; flex-direction:column; gap:26px; margin-top:32px;}
+  .trust-item{display:flex; gap:18px;}
+  .trust-num{font-family:'Oswald'; font-size:22px; color:var(--ochre-bright); font-weight:600; min-width:46px;}
+  .trust-item h4{font-size:16px; margin-bottom:6px; font-weight:600;}
+  .trust-item p{font-size:14px; color:var(--text-dim); max-width:420px;}
+  .trust-panel{
+    background:var(--bg-panel); border:1px solid var(--line); padding:36px;
+  }
+  .spec-row{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-size:14px;}
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row span:first-child{color:var(--text-dim);}
+  .spec-row span:last-child{font-family:'JetBrains Mono'; color:var(--khaki-bright);}
+  @media(max-width:860px){ .trust-grid{grid-template-columns:1fr;} }
+
+  /* ---------- testimonials ---------- */
+  .reviews{padding:90px 0; background:var(--bg-1); border-bottom:1px solid var(--line);}
+  .rev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .rev-card{background:var(--bg-0); border:1px solid var(--line); padding:28px;}
+  .rev-stars{color:var(--ochre-bright); font-size:14px; letter-spacing:2px; margin-bottom:16px;}
+  .rev-card p{font-size:14px; color:var(--khaki); line-height:1.6; margin-bottom:20px;}
+  .rev-name{font-family:'Oswald'; font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim);}
+  @media(max-width:860px){ .rev-grid{grid-template-columns:1fr;} }
+
+  /* ---------- visit / contact ---------- */
+  .visit{padding:100px 0;}
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+  .info-row{display:flex; gap:16px; padding:20px 0; border-bottom:1px solid var(--line);}
+  .info-row:first-child{padding-top:0;}
+  .info-icon{width:20px; height:20px; color:var(--ochre-bright); flex-shrink:0; margin-top:2px;}
+  .info-row h5{font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim); margin-bottom:4px;}
+  .info-row p{font-size:15px; color:var(--text);}
+  .map-box{
+    background:var(--bg-panel); border:1px solid var(--line);
+    aspect-ratio:4/3.4; display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .map-box .topo-bg{opacity:0.4;}
+  .map-pin{position:relative; z-index:2; text-align:center;}
+  .map-pin svg{width:40px; height:40px; color:var(--ochre-bright); margin:0 auto 12px;}
+  .map-pin p{font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim);}
+  .visit-cta{margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* ---------- footer ---------- */
+  footer{padding:48px 0; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-note{font-size:12px; color:var(--text-dim); font-family:'JetBrains Mono';}
+
+  ::selection{background:var(--ochre); color:#141508;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-mark"><span>K</span></div>
+      <div class="logo-text">КАМАЛ</div>
+    </div>
+    <div class="nav-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#visit">Контакты</a>
+    </div>
+    <div class="nav-cta">
+      <a class="phone-link" href="tel:+77172315678">+7 7172 31-56-78</a>
+      <a class="btn btn-primary" href="https://wa.me/77172315678" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="topo-bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#4A5A3B" stroke-width="1.4">
+        <path opacity="0.35" d="M 1250 120 C 1400 160 1480 280 1440 400 C 1400 520 1260 580 1120 540 C 980 500 900 380 950 260 C 1000 140 1100 80 1250 120 Z"/>
+        <path opacity="0.3" d="M 1250 60 C 1450 100 1560 260 1510 420 C 1460 580 1270 660 1080 610 C 890 560 780 400 850 240 C 920 90 1050 20 1250 60 Z"/>
+        <path opacity="0.25" d="M 1250 0 C 1500 40 1640 250 1580 450 C 1520 650 1280 740 1050 680 C 820 620 690 420 780 220 C 870 30 1000 -40 1250 0 Z"/>
+        <path opacity="0.4" d="M 260 500 C 380 470 480 540 490 650 C 500 760 410 840 300 850 C 190 860 90 800 80 690 C 70 580 140 530 260 500 Z"/>
+        <path opacity="0.3" d="M 260 440 C 420 410 550 500 560 640 C 570 780 450 880 300 890 C 150 900 20 810 10 670 C 0 530 100 470 260 440 Z"/>
+        <path opacity="0.22" d="M 260 380 C 460 350 620 460 630 630 C 640 800 480 920 290 930 C 100 940 -60 830 -50 660 C -40 490 60 410 260 380 Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Астана · Жеңіс даңғылы 38</div>
+    <h1>Охота.<br>Рыбалка.<br><em>Снаряжение.</em></h1>
+    <p>Всё для серьёзного выезда — от первой удочки до охотничьего карабина. Более 15 лет снаряжаем охотников и рыболовов Астаны.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalog">Смотреть каталог</a>
+      <a class="btn btn-outline" href="https://wa.me/77172315678" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">лет на рынке</div>
+      </div>
+      <div>
+        <div class="stat-num">1200+</div>
+        <div class="stat-label">товаров в наличии</div>
+      </div>
+      <div>
+        <div class="stat-num">4.5★</div>
+        <div class="stat-label">рейтинг магазина</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="cat-grid">
+    <div class="cat-item">
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 L4 20 L20 20 Z"/><path d="M12 2 L12 20"/></svg>
+      <h3>Охота</h3>
+      <p>Карабины, боеприпасы, оптика, одежда для полевых выездов.</p>
+    </div>
+    <div class="cat-item">
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 C6 6 18 6 22 12 C18 18 6 18 2 12 Z"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+      <h3>Рыбалка</h3>
+      <p>Удилища, катушки, снасти, лодки и всё для многодневного лова.</p>
+    </div>
+    <div class="cat-item">
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="6" rx="1"/><path d="M8 10 V7 a2 2 0 0 1 2-2 h4 a2 2 0 0 1 2 2 v3"/></svg>
+      <h3>Оружие и патроны</h3>
+      <p>Лицензионные модели, комплектующие, консультация по оформлению.</p>
+    </div>
+    <div class="cat-item">
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21 L4 14 L20 14 L20 21"/><path d="M8 14 V9 a4 4 0 0 1 8 0 v5"/></svg>
+      <h3>Тактическая экипировка</h3>
+      <p>Рюкзаки, разгрузки, термобельё, обувь для любых условий.</p>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Каталог</span>
+        <h2>Популярные позиции</h2>
+      </div>
+      <p class="sub">Выборка из наличия — полный список уточняйте по телефону или в WhatsApp.</p>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="10" width="18" height="5" rx="0.5"/><path d="M7 10 V8 a2 2 0 0 1 2-2 h6 a2 2 0 0 1 2 2 v2"/></svg>
+        </div>
+        <div class="prod-cat">Охота · Оптика</div>
+        <h4>Карабин Sako 85, .308 Win</h4>
+        <p class="prod-spec">Затвор скользящий, ложе орех, планка Пикатинни в комплекте.</p>
+        <div class="prod-foot"><span class="prod-price">от 890 000 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 4 L20 20 M4 20 L20 4"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div class="prod-cat">Рыбалка</div>
+        <h4>Спиннинг Shimano Zodias, 2.4м</h4>
+        <p class="prod-spec">Тест 7–28г, углепластик, для джига и воблеров.</p>
+        <div class="prod-foot"><span class="prod-price">64 000 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8 h8 M8 12 h8 M8 16 h5"/></svg>
+        </div>
+        <div class="prod-cat">Тактика</div>
+        <h4>Рюкзак 5.11 Rush 24, 37л</h4>
+        <p class="prod-spec">Молле-система, влагозащита, отдел под гидратор.</p>
+        <div class="prod-foot"><span class="prod-price">58 500 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2 v20 M4 8 h16 M4 16 h16"/></svg>
+        </div>
+        <div class="prod-cat">Охота · Патроны</div>
+        <h4>Патроны 12 калибр, дробь №3</h4>
+        <p class="prod-spec">Упаковка 25 шт, отечественное и импортное снаряжение.</p>
+        <div class="prod-foot"><span class="prod-price">от 6 200 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="14" rx="8" ry="4"/><path d="M12 10 V4 M9 6 h6"/></svg>
+        </div>
+        <div class="prod-cat">Рыбалка</div>
+        <h4>Лодка ПВХ Ривьера 3200, с мотором</h4>
+        <p class="prod-spec">Грузоподъёмность 350кг, комплект вёсел и насос.</p>
+        <div class="prod-foot"><span class="prod-price">от 340 000 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="tag-corner tl"></div><div class="tag-corner br"></div>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 20 L10 6 L14 6 L20 20 Z"/><path d="M8 20 L12 10 L16 20"/></svg>
+        </div>
+        <div class="prod-cat">Тактика · Обувь</div>
+        <h4>Ботинки Lowa Zephyr GTX</h4>
+        <p class="prod-spec">Мембрана Gore-Tex, для холодного и влажного сезона.</p>
+        <div class="prod-foot"><span class="prod-price">92 000 ₸</span><span class="prod-ask">Уточнить →</span></div>
+      </div>
+
+    </div>
+
+    <div class="catalog-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="9"/><path d="M12 8 v5 M12 16 h.01"/></svg>
+      <span>Демо-версия каталога — товары и цены показаны для примера макета. В рабочей версии сайта каталог обновляется вручную или синхронизируется с остатками магазина.</span>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="about">
+  <div class="wrap trust-grid">
+    <div>
+      <span class="sec-tag">О магазине</span>
+      <h2 style="font-size:clamp(26px,3.4vw,36px); font-weight:600; max-width:480px;">Знаем снаряжение так же хорошо, как маршруты, для которых оно нужно</h2>
+      <div class="trust-list">
+        <div class="trust-item">
+          <div class="trust-num">01</div>
+          <div>
+            <h4>Консультация, а не просто продажа</h4>
+            <p>Подбираем экипировку под конкретный выезд — сезон, регион, вид охоты или рыбалки.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">02</div>
+          <div>
+            <h4>Лицензионное оружие и оформление</h4>
+            <p>Помогаем разобраться в документах для покупки и регистрации оружия.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">03</div>
+          <div>
+            <h4>Доставка по Астане и области</h4>
+            <p>Крупногабаритный товар — лодки, палатки — доставляем до места.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trust-panel">
+      <div class="sec-tag" style="margin-bottom:20px;">Магазин в цифрах</div>
+      <div class="spec-row"><span>Работаем с</span><span>2010 года</span></div>
+      <div class="spec-row"><span>Категорий товара</span><span>6</span></div>
+      <div class="spec-row"><span>Средний чек</span><span>45 000 ₸</span></div>
+      <div class="spec-row"><span>Режим работы</span><span>Пн–Сб</span></div>
+      <div class="spec-row"><span>Доставка</span><span>по Астане</span></div>
+      <div class="spec-row"><span>Оплата</span><span>нал / карта / рассрочка</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Отзывы</span>
+        <h2>Что говорят клиенты</h2>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p>Взял карабин и всё сопутствующее в одном месте — не пришлось объезжать три магазина. Продавцы разбираются в теме.</p>
+        <div class="rev-name">Ержан Т.</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p>Собирался в многодневный сплав — подобрали палатку, снасти и обувь по погоде. Приятно, когда советуют по делу.</p>
+        <div class="rev-name">Александр К.</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★☆</div>
+        <p>Выбор действительно широкий, от бюджетных снастей до серьёзной оптики. Иногда есть очередь по выходным — лучше приезжать утром.</p>
+        <div class="rev-name">Данияр С.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="sec-tag">Контакты</span>
+      <h2 style="font-size:clamp(26px,3.4vw,36px); font-weight:600; margin-bottom:8px;">Заезжайте или пишите</h2>
+      <p style="color:var(--text-dim); font-size:14px; margin-bottom:8px;">Ответим в WhatsApp обычно в течение получаса в рабочее время.</p>
+
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <div><h5>Адрес</h5><p>пр. Жеңіс, 38, Астана</p></div>
+      </div>
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5 h4 l2 5 -2.5 1.5 a11 11 0 0 0 5 5 L14 14 l5 2 v4 a2 2 0 0 1-2 2 C9 22 2 15 2 7 a2 2 0 0 1 2-2 Z"/></svg>
+        <div><h5>Телефон</h5><p>+7 7172 31-56-78</p></div>
+      </div>
+      <div class="info-row">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7 v5 l3 3"/></svg>
+        <div><h5>Часы работы</h5><p>Пн–Пт 10:00–19:00 · Сб 10:00–18:00 · Вс выходной</p></div>
+      </div>
+
+      <div class="visit-cta">
+        <a class="btn btn-primary" href="https://wa.me/77172315678" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-outline" href="tel:+77172315678">Позвонить</a>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <div class="topo-bg">
+        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#4A5A3B" stroke-width="1.2">
+            <path opacity="0.5" d="M 300 100 C 380 90 440 150 430 220 C 420 290 350 330 280 310 C 210 290 180 220 210 160 C 230 120 260 105 300 100 Z"/>
+            <path opacity="0.35" d="M 300 60 C 420 50 500 140 480 240 C 460 340 350 400 250 370 C 150 340 110 240 160 150 C 190 95 240 65 300 60 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="map-pin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <p>карта проезда<br>(встраивается Google Maps)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="logo">
+      <div class="logo-mark" style="width:26px;height:26px;font-size:12px;"><span>K</span></div>
+      <div class="logo-text" style="font-size:16px;">КАМАЛ</div>
+    </div>
+    <div class="foot-note">Демо-макет сайта · создано для оценки клиентом · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
